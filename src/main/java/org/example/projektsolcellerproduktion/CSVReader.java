@@ -71,7 +71,7 @@ public class CSVReader {
 
     // Read file2.csv and store the data
     // as Data2 objects in an ArrayList
-    ArrayList<Data2> readFile2()
+    public ArrayList<Data2> readFile2()
             throws IOException {
 
         ArrayList<Data2> list2 = new ArrayList<>();
@@ -110,8 +110,7 @@ public class CSVReader {
             list2.add(data);
         }
 
-        reader.close();
-
+        reader.readLine();
         return list2;
     }
 
