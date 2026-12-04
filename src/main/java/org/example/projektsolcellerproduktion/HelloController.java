@@ -57,7 +57,6 @@ public class HelloController {
      */
     private void updateLineChart(){
 
-        // Checks if they have been selected, and only goes through with this method if both are not null
         Data3 selectedSite = siteComboBox.getValue();
         LocalDate selectedDate = datePicker.getValue();
 
@@ -69,14 +68,14 @@ public class HelloController {
 
         productionChart.getData().clear();
 
-        // Creates a new data series for the selected site
+        // Creates a new data series for the selected site, to be used in the LineChart
         XYChart.Series<String, Number> series = new XYChart.Series<>();
         series.setName(selectedSite.getLocation());
 
         // Sets the time format to hours and minutes
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
 
-        // adds the production measurements to the data series
+        // Adds the production measurements to the data series
         for (EnergyData data : selectedData){
 
             series.getData().add(new XYChart.Data<>(
