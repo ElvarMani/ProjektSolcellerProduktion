@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.projektsolcellerproduktion.DashboardController"
+      spacing="20"
+      styleClass="dashboard"
+      stylesheets="@style.css">
+
+    <Label text="Production Dashboard"
+           styleClass="page-title"/>
+
+    <!-- Solar site selection -->
+    <VBox spacing="8">
+
+        <Label text="Select solar site"/>
+
+        <ComboBox fx:id="siteComboBox"
+                  promptText="Choose a solar site..."
+                  prefWidth="300"/>
+
+    </VBox>
+
+    <!-- Date selection -->
+    <HBox spacing="10"
+          alignment="CENTER_LEFT">
+
+        <Label text="Select date:"/>
+
+        <DatePicker fx:id="datePicker"
+                    onAction="#updateSelectedDate"
+                    promptText="Choose date..."/>
+
+    </HBox>
+
+    <!-- Production cards -->
+    <HBox spacing="20">
+
+        <VBox spacing="10"
+              styleClass="production-card">
+
+            <Label text="Latest hourly production"/>
+
+            <Label fx:id="currentProductionLabel"
+                   text="-- kWh"
+                   styleClass="production-value"/>
+
+        </VBox>
+
+        <VBox spacing="10"
+              styleClass="production-card">
+
+            <Label text="Selected period production"/>
+
+            <Label fx:id="dailyProductionLabel"
+                   text="-- kWh"
+                   styleClass="production-value"/>
+
+        </VBox>
+
+    </HBox>
+
+    <!-- Period selection buttons -->
+    <HBox spacing="10">
+
+        <Button fx:id="dailyButton"
+                text="Daily"
+                onAction="#showDaily"/>
+
+        <Button fx:id="weeklyButton"
+                text="Weekly"
+                onAction="#showWeekly"/>
+
+        <Button fx:id="monthlyButton"
+                text="Monthly"
+                onAction="#showMonthly"/>
+
+    </HBox>
+
+    <!-- Production chart -->
+    <VBox spacing="10"
+          VBox.vgrow="ALWAYS">
+
+        <Label text="Production history"
+               styleClass="section-title"/>
+
+        <LineChart fx:id="productionChart"
+                   animated="false"
+                   createSymbols="true"
+                   VBox.vgrow="ALWAYS">
+
+            <xAxis>
+                <CategoryAxis label="Time"/>
+            </xAxis>
+
+            <yAxis>
+                <NumberAxis label="Production (kWh)"
+                            forceZeroInRange="true"/>
+            </yAxis>
+
+        </LineChart>
+
+    </VBox>
+
+</VBox>
