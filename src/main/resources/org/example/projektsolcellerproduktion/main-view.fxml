@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx"
+        xmlns:fx="http://javafx.com/fxml"
+        fx:controller="org.example.projektsolcellerproduktion.MainController"
+        prefWidth="1100"
+        prefHeight="700"
+        stylesheets="@style.css">
+
+    <top>
+        <HBox fx:id="header"
+              alignment="CENTER_LEFT"
+              spacing="15"
+              styleClass="header">
+
+            <Label text="☀ SolarMonitor"
+                   styleClass="logo"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <Label text="Employee portal"
+                   styleClass="header-text"/>
+
+        </HBox>
+    </top>
+
+    <left>
+        <VBox fx:id="sidebar"
+              spacing="15"
+              styleClass="sidebar">
+
+            <Button text="Dashboard"
+                    onAction="#showDashboard"
+                    maxWidth="Infinity"/>
+
+            <Button text="Statistics"
+                    onAction="#showStatistics"
+                    maxWidth="Infinity"/>
+
+            <Button text="Solar sites"
+                    onAction="#showSites"
+                    maxWidth="Infinity"/>
+
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea"
+                   styleClass="content-area"/>
+    </center>
+
+</BorderPane>

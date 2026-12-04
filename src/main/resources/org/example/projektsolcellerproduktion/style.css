@@ -1,0 +1,74 @@
+.root {
+    -fx-font-family: "Arial";
+    -fx-background-color: #F3F6F3;
+}
+
+.header {
+    -fx-background-color: #173F35;
+    -fx-padding: 20;
+}
+
+.logo {
+    -fx-font-size: 23px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.header-text {
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+}
+
+.sidebar {
+    -fx-background-color: #244B3D;
+    -fx-padding: 20;
+    -fx-pref-width: 190;
+}
+
+.sidebar .button {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 12;
+    -fx-cursor: hand;
+}
+
+.sidebar .button:hover {
+    -fx-background-color: #527762;
+}
+
+.content-area {
+    -fx-padding: 25;
+    -fx-background-color: #F3F6F3;
+}
+
+.dashboard {
+    -fx-padding: 25;
+    -fx-background-color: #F3F6F3;
+}
+
+.page-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #244B3D;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.production-card {
+    -fx-background-color: white;
+    -fx-padding: 20;
+    -fx-background-radius: 10;
+    -fx-pref-width: 250;
+    -fx-pref-height: 100;
+}
+
+.production-value {
+    -fx-font-size: 25px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #26845C;
+}
