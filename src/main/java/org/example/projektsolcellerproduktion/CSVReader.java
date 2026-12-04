@@ -5,25 +5,34 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
-//This class reads data from CSV filer
+/**
+ *This class reads data from CSV filer
+ */
 public class CSVReader {
 
-    //Reads file1.csv and returns a list of EnergyData objects
+    /**
+     *  Reads file1.csv and returns a list of EnergyData objects
+     */
     public ArrayList<EnergyData> readFile()
             throws IOException {
 
         //Creat an empty ArrayList to store energy data
+
+
         ArrayList<EnergyData> energyList =
                 new ArrayList<>();
 
         //Open the CSv file for reading
+
         BufferedReader reader = new BufferedReader(
                 new FileReader("data/file1.csv"));
 
         //Skip the first ling contaoning column names
+
         reader.readLine();
 
         //Variable used to store each line from the file
+
         String line;
 
         //Read the file line by line until the end of the file
@@ -69,8 +78,9 @@ public class CSVReader {
     }
 
 
-    // Read file2.csv and store the data
-    // as Data2 objects in an ArrayList
+    /**
+     *  Read file2.csv and store the data as Data2 objects in an ArrayList
+     */
     public ArrayList<Data2> readFile2()
             throws IOException {
 
@@ -114,8 +124,9 @@ public class CSVReader {
         return list2;
     }
 
-    //Read file3.CSV and store the meter IDs
-    //and loctions as Data3 objects in a ArrayList
+    /**
+     * Read file3.CSV and store the meter IDs and loctions as Data3 objects in a ArrayList
+     */
     public ArrayList<Data3> readFile3()
             throws IOException {
 
@@ -165,7 +176,7 @@ public class CSVReader {
         ArrayList<Data3> list3 = reader.readFile3();
 
 
-        //Print the number of objects in eac list
+        //Print the number of objects in each list
         System.out.println("File 1: " + list1.size());
         System.out.println("File 2: " + list2.size());
         System.out.println("File 3: " + list3.size());
