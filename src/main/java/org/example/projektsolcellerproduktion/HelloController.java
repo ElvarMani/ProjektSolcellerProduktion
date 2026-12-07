@@ -29,6 +29,7 @@ public class HelloController {
 
     private ArrayList<Data3> siteList;
 
+    /*
     @FXML
     public void initialize(){
 
@@ -50,11 +51,13 @@ public class HelloController {
             throw new RuntimeException(e);
         }
     }
+    */
 
     /**
      * This method updates the LineChart with production data for the selected site and date.
      * The LineChart will only update if both a site and a date has been selected.
      */
+    /*
     private void updateLineChart(){
 
         Data3 selectedSite = siteComboBox.getValue();
@@ -86,5 +89,7 @@ public class HelloController {
         productionChart.getData().add(series);
 
     }
+
+    */
 
 }

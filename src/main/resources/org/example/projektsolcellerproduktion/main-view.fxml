@@ -37,14 +37,6 @@
                     onAction="#showDashboard"
                     maxWidth="Infinity"/>
 
-            <Button text="Statistics"
-                    onAction="#showStatistics"
-                    maxWidth="Infinity"/>
-
-            <Button text="Solar sites"
-                    onAction="#showSites"
-                    maxWidth="Infinity"/>
-
         </VBox>
     </left>
 

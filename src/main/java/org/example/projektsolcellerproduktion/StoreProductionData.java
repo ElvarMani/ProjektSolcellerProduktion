@@ -17,6 +17,9 @@ import java.util.Scanner;
  * <p>
  *     getData() - Finds and returns the production data for a selected site and date.
  * </p>
+ * <p>
+ *     getAvailableDates() - Returns an ArrayList with available dates for a selected Site ID
+ * </p>
  */
 public class StoreProductionData {
 
@@ -26,6 +29,8 @@ public class StoreProductionData {
      * Reads production data from file1.csv and stores each row as an EnergyData object in an ArrayList.
      */
     public void loadData(){
+
+        energyList.clear();
 
         try {
             FileReader reader = new FileReader("data/file1.csv");
@@ -73,6 +78,31 @@ public class StoreProductionData {
             }
         }
         return result;
+    }
+
+    /**
+     * Method checks for available dates for the selected site id, then saves the dates in an ArrayList
+     * @param selectedSid
+     * @return ArrayList with dates for a specified Site ID
+     */
+    public ArrayList<LocalDate> getAvailableDates(int selectedSid){
+
+        ArrayList<LocalDate> availableDates = new ArrayList<>();
+
+        for(EnergyData data : energyList){
+
+            if(data.getSid() == selectedSid){
+
+                LocalDate date = data.getTime().toLocalDate();
+
+                if(!availableDates.contains(date)){
+
+                    availableDates.add(date);
+                }
+            }
+        }
+
+        return availableDates;
     }
 
 }
