@@ -3,13 +3,11 @@ package org.example.projektsolcellerproduktion;
 import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.XYChart;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
-import javafx.scene.control.Button;
-import javafx.scene.control.DatePicker;
+import javafx.scene.control.*;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.TreeMap;
@@ -17,7 +15,7 @@ import java.util.TreeMap;
 public class DashboardController {
 
     @FXML
-    private ComboBox<String> siteComboBox;
+    private ComboBox<Data3> siteComboBox;
 
     @FXML
     private Label currentProductionLabel;
@@ -47,19 +45,45 @@ public class DashboardController {
 
     private String selectedPeriod = "daily";
 
+    private StoreProductionData dataStore = new StoreProductionData();
+
+    private ArrayList<Data3> siteList;
+
     @FXML
     public void initialize() {
 
-        loadSites();
-        loadEnergyData();
+        try {
+            // loadSites();
+            loadEnergyData();
 
-        // Default date: January 1st, 2017
-        datePicker.setValue(LocalDate.of(2017, 1, 1));
+            // Default date: January 1st, 2017
+            datePicker.setValue(LocalDate.of(2017, 1, 1));
 
-        siteComboBox.setOnAction(event -> updateProduction());
+            // To be removed? ---------------------------------------------
+            // siteComboBox.setOnAction(event -> updateProduction());
+
+            // Reads the energy data
+            dataStore.loadData();
+
+            // Reads the solar sites
+            siteList = csvReader.readFile3();
+
+            // Adds the sites to the ComboBox
+            siteComboBox.getItems().addAll(siteList);
+
+            siteComboBox.setOnAction(event -> {
+                updateAvailableDates();
+                updateLineChart();
+            });
+            datePicker.setOnAction(event -> updateLineChart());
+
+        } catch(IOException e){
+            throw new RuntimeException(e);
+        }
 
     }
 
+    /*
     private void loadSites() {
 
         try {
@@ -82,6 +106,7 @@ public class DashboardController {
         }
 
     }
+    */
 
     private void loadEnergyData() {
 
@@ -263,6 +288,124 @@ public class DashboardController {
 
         productionChart.getData().add(series);
 
+    }
+
+    /**
+     * <p>
+     * This method updates the LineChart and production labels with production data for the
+     * selected site and date.
+     * The LineChart will only update if both a site and a date has been selected.
+     * </p>
+     */
+    public void updateLineChart(){
+
+        Data3 selectedSite = siteComboBox.getValue();
+        LocalDate selectedDate = datePicker.getValue();
+
+        if(selectedSite == null || selectedDate == null){
+            return;
+        }
+
+        ArrayList<EnergyData> selectedData = dataStore.getData(selectedSite.getSid(), selectedDate);
+
+        if (selectedData.isEmpty()){
+            clearProductionDisplay();
+            return;
+        }
+
+        updateProductionLabels(selectedData);
+        updateProductionChart(selectedSite, selectedData);
+    }
+
+    /**
+     * Method used to clear the production LineChart, and reset the production labels
+     */
+    public void clearProductionDisplay(){
+
+        currentProductionLabel.setText("No Data Available");
+        dailyProductionLabel.setText("No Data Available");
+
+        productionChart.getData().clear();
+    }
+
+    /**
+     * Method calculates the amount of kWh for the selected day, then updates the labels
+     * @param selectedData
+     */
+    public void updateProductionLabels(ArrayList<EnergyData> selectedData){
+
+        double periodTotal = 0;
+
+        // Adds the production measurements to the data series
+        for (EnergyData data : selectedData){
+
+            double productionKwh = data.getOnline() / 1000.0;
+
+            periodTotal += productionKwh;
+        }
+
+        // Updates the label
+        dailyProductionLabel.setText(String.format("%.2f kWh", periodTotal));
+    }
+
+    /**
+     * Method creates and displays a production data series for the selected site
+     * @param selectedSite
+     * @param selectedData
+     */
+    public void updateProductionChart(Data3 selectedSite, ArrayList<EnergyData> selectedData){
+
+        productionChart.getData().clear();
+
+        // Creates a new data series for the selected site, to be used in the LineChart
+        XYChart.Series<String, Number> series = new XYChart.Series<>();
+        series.setName(selectedSite.getLocation());
+
+        // Sets the time format to hours and minutes
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("HH:mm");
+
+        for(EnergyData data : selectedData){
+
+            double productionKwh = data.getOnline() / 1000.0;
+
+            series.getData().add(new XYChart.Data<>(
+                    data.getTime().format(formatter),
+                    productionKwh));
+        }
+
+        productionChart.getData().add(series);
+    }
+
+    /**
+     * <p>
+     * Method used to update the available dates the user can choose in a DatePicker.
+     * </p>
+     * Dates that don't appear in file1.csv are disabled (greyed out).
+     */
+    public void updateAvailableDates(){
+
+        Data3 selectedSite = siteComboBox.getValue();
+
+        if (selectedSite == null){
+            return;
+        }
+
+        ArrayList<LocalDate> availableDates = dataStore.getAvailableDates(selectedSite.getSid());
+
+        // Lambda method used to create custom day cells in the DatePicker
+        datePicker.setDayCellFactory(picker -> new DateCell(){
+
+            @Override
+            public void updateItem(LocalDate date, boolean isEmpty){
+
+                // Updates all cells in the DatePicker so the user can't select any dates
+                // where there is no data available.
+                // So if 2020-01-01 has no data, then it is disabled (greyed out)
+                super.updateItem(date, isEmpty);
+                setDisable(isEmpty || !availableDates.contains(date));
+            }
+        }
+        );
     }
 
 }

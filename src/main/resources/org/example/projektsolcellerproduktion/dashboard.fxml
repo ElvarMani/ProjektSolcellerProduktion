@@ -4,61 +4,36 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="org.example.projektsolcellerproduktion.DashboardController"
-      spacing="20"
-      styleClass="dashboard"
-      stylesheets="@style.css">
+<VBox spacing="20" styleClass="dashboard" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.projektsolcellerproduktion.DashboardController">
 
-    <Label text="Production Dashboard"
-           styleClass="page-title"/>
+    <Label styleClass="page-title" text="Production Dashboard" />
 
     <!-- Solar site selection -->
     <VBox spacing="8">
 
-        <Label text="Select solar site"/>
+        <Label text="Select solar site" />
 
-        <ComboBox fx:id="siteComboBox"
-                  promptText="Choose a solar site..."
-                  prefWidth="300"/>
+        <ComboBox fx:id="siteComboBox" prefWidth="300" promptText="Choose a solar site..." />
 
     </VBox>
 
     <!-- Date selection -->
-    <HBox spacing="10"
-          alignment="CENTER_LEFT">
+    <HBox alignment="CENTER_LEFT" spacing="10">
 
-        <Label text="Select date:"/>
+        <Label text="Select date:" />
 
-        <DatePicker fx:id="datePicker"
-                    onAction="#updateSelectedDate"
-                    promptText="Choose date..."/>
+        <DatePicker fx:id="datePicker" onAction="#updateSelectedDate" promptText="Choose date..." />
 
     </HBox>
 
     <!-- Production cards -->
     <HBox spacing="20">
 
-        <VBox spacing="10"
-              styleClass="production-card">
+        <VBox spacing="10" styleClass="production-card">
 
-            <Label text="Latest hourly production"/>
+            <Label text="Selected period production" />
 
-            <Label fx:id="currentProductionLabel"
-                   text="-- kWh"
-                   styleClass="production-value"/>
-
-        </VBox>
-
-        <VBox spacing="10"
-              styleClass="production-card">
-
-            <Label text="Selected period production"/>
-
-            <Label fx:id="dailyProductionLabel"
-                   text="-- kWh"
-                   styleClass="production-value"/>
+            <Label fx:id="dailyProductionLabel" styleClass="production-value" text="-- kWh" />
 
         </VBox>
 
@@ -67,39 +42,27 @@
     <!-- Period selection buttons -->
     <HBox spacing="10">
 
-        <Button fx:id="dailyButton"
-                text="Daily"
-                onAction="#showDaily"/>
+        <Button fx:id="dailyButton" onAction="#showDaily" text="Daily" />
 
-        <Button fx:id="weeklyButton"
-                text="Weekly"
-                onAction="#showWeekly"/>
+        <Button fx:id="weeklyButton" onAction="#showWeekly" text="Weekly" />
 
-        <Button fx:id="monthlyButton"
-                text="Monthly"
-                onAction="#showMonthly"/>
+        <Button fx:id="monthlyButton" onAction="#showMonthly" text="Monthly" />
 
     </HBox>
 
     <!-- Production chart -->
-    <VBox spacing="10"
-          VBox.vgrow="ALWAYS">
+    <VBox spacing="10" VBox.vgrow="ALWAYS">
 
-        <Label text="Production history"
-               styleClass="section-title"/>
+        <Label styleClass="section-title" text="Production history" />
 
-        <LineChart fx:id="productionChart"
-                   animated="false"
-                   createSymbols="true"
-                   VBox.vgrow="ALWAYS">
+        <LineChart fx:id="productionChart" animated="false" createSymbols="true" VBox.vgrow="ALWAYS">
 
             <xAxis>
-                <CategoryAxis label="Time"/>
+                <CategoryAxis label="Time" />
             </xAxis>
 
             <yAxis>
-                <NumberAxis label="Production (kWh)"
-                            forceZeroInRange="true"/>
+                <NumberAxis forceZeroInRange="true" label="Production (kWh)" />
             </yAxis>
 
         </LineChart>
