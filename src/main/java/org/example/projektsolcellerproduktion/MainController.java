@@ -22,16 +22,6 @@ public class MainController {
         loadPage("dashboard.fxml");
     }
 
-    @FXML
-    private void showStatistics() {
-        loadPage("statistics.fxml");
-    }
-
-    @FXML
-    private void showSites() {
-        loadPage("sites.fxml");
-    }
-
     private void loadPage(String page) {
 
         try {
